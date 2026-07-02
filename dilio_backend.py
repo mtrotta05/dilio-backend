@@ -376,10 +376,11 @@ def health():
 
 
 if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
     print("=" * 50)
     print("  DILIO Backend Server v1.0")
-    print("  http://localhost:5000")
+    print(f"  Running on port {port}")
     print("  /health  — check status")
     print("  /search?name=Dan+Schmerin — run a report")
     print("=" * 50)
-    app.run(debug=True, port=5000)
+    app.run(debug=False, host="0.0.0.0", port=port)
